@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- Basic Page Needs
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta charset="utf-8">
+
+  <title>衍凌宗 · Evolving Intelligence Lab - Hongyao Tang</title>
+
+  <link rel="canonical" href="https://bluecontra.github.io/cultivation/">
+
+  <meta name="description" content="衍凌宗 (Evolving Intelligence Lab) — the research group of Hongyao Tang, organized as a cultivation sect.">
+
+  <meta name="author" content="Hongyao Tang">
+
+  <meta property="og:site_name" content="Hongyao Tang's Homepage" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="衍凌宗 · Evolving Intelligence Lab - Hongyao Tang" />
+  <meta property="og:description" content="衍凌宗 (Evolving Intelligence Lab) — the research group of Hongyao Tang, organized as a cultivation sect." />
+  <meta property="og:url" content="https://bluecontra.github.io/cultivation/" />
+  <meta property="og:image" content="https://bluecontra.github.io/images/thumbnail.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="衍凌宗 · Evolving Intelligence Lab - Hongyao Tang">
+  <meta name="twitter:description" content="衍凌宗 (Evolving Intelligence Lab) — the research group of Hongyao Tang, organized as a cultivation sect." />
+  <meta name="twitter:url" content="https://bluecontra.github.io/cultivation/" />
+  <meta name="twitter:image" content="https://bluecontra.github.io/images/thumbnail.jpg">
+
+  <!-- Mobile Specific Metas
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Preload fonts
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link rel="preload" href="/fonts/dm-serif-display-v4-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-v2-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-v2-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- CSS
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link rel="stylesheet" href="/css/normalize.css">
+  <link rel="stylesheet" href="/css/skeleton.css">
+  <link rel="stylesheet" href="/css/custom.css">
+  <link rel="stylesheet" href="/css/user.css">
+
+  <!-- Favicon
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link rel="icon" type="image/png" href="/images/my_favicon.jpg">
+
+</head>
+
+<body>
+  <div class="container">
+    <div class="row">
+      <div>
+
+        <!-- 顶部导航栏 -->
+        <div class="navbar">
+          <span class="dark-toggle" onclick="setDarkMode(true)" id="darkBtnTop">🌑</span>
+          <span class="dark-toggle" onclick="setDarkMode(false)" id="lightBtnTop" style="display: none;">☀️</span>
+          <a href="/">Home</a>
+          <a href="/archives">Publications</a>
+          <a href="/cultivation" class="active">Cultivation (Group)</a>
+          <a href="/blog/">Mind Trash (Logs)</a>
+        </div>
+
+        <script>
+          if (localStorage.getItem('preferredTheme') == 'dark') {
+            setDarkMode(true)
+          }
+          function setDarkMode(isDark) {
+            var darkBtnTop = document.getElementById('darkBtnTop')
+            var lightBtnTop = document.getElementById('lightBtnTop')
+            if (isDark) {
+              if (lightBtnTop) lightBtnTop.style.display = "inline"
+              if (darkBtnTop) darkBtnTop.style.display = "none"
+              localStorage.setItem('preferredTheme', 'dark');
+            } else {
+              if (lightBtnTop) lightBtnTop.style.display = "none"
+              if (darkBtnTop) darkBtnTop.style.display = "inline"
+              localStorage.removeItem('preferredTheme');
+            }
+            document.body.classList.toggle("darkmode");
+          }
+        </script>
+
+        <!-- 宗门标题 -->
+        <div class="row">
+          <div class="twelve columns">
+            <section class="sect-hero" aria-labelledby="sect-title">
+              <div class="sect-plaque">
+                <span class="sect-corner sect-corner-tl" aria-hidden="true"></span>
+                <span class="sect-corner sect-corner-tr" aria-hidden="true"></span>
+                <span class="sect-corner sect-corner-bl" aria-hidden="true"></span>
+                <span class="sect-corner sect-corner-br" aria-hidden="true"></span>
+                <h1 class="sect-name" id="sect-title">衍凌宗</h1>
+                <p class="sect-roman">Yanling Sect</p>
+                <div class="sect-divider" aria-hidden="true"><span></span></div>
+                <p class="sect-alt">Evolving Intelligence Lab <span class="sect-abbr">(EvIL)</span></p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="twelve columns">
+            <p>
+              衍凌宗 (<em>Evolving Intelligence Lab</em>) is the research group of Hongyao Tang.
+              A research group is a sect: a lineage of teachers and students, a set of practices,
+              and a shared path. This page records ours.
+            </p>
+          </div>
+        </div>
+
+        <h2 id="roster">弟子名册 · Roster</h2>
+
+        <div class="row pub-card">
+          <p style="margin-bottom: 0; color: grey;">
+            The roster is being inscribed. 名册待录入。
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">▲</button>
+  <script src="/js/back-to-top.js"></script>
+</body>
+
+</html>

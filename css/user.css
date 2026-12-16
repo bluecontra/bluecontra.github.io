@@ -477,6 +477,7 @@ body.darkmode .navbar {
   padding-bottom: 4px;
   border-bottom: 2px solid transparent;
   transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
 }
 .navbar a:hover {
   color: #0FA0CE;
@@ -1700,5 +1701,212 @@ body.darkmode .sbr-race canvas {
 @media (max-width: 760px) {
   .sbr-race {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Cultivation (Group) — sect hero
+   ------------------------------------------------------------------ */
+.sect-hero {
+  padding: 34px 0 30px;
+}
+
+.sect-plaque {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 40px 28px 34px;
+  border: 1px solid #e5ded1;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(163, 58, 50, 0.045), transparent 62%),
+    linear-gradient(180deg, rgba(250, 248, 242, 0.75), rgba(255, 255, 255, 0));
+  text-align: center;
+}
+
+.sect-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid #bbaf99;
+  opacity: 0.9;
+}
+
+.sect-corner-tl {
+  top: 8px;
+  left: 8px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.sect-corner-tr {
+  top: 8px;
+  right: 8px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.sect-corner-bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.sect-corner-br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.sect-name {
+  margin: 0;
+  color: #262626;
+  font-family: "DM Serif Display", "Songti SC", "Noto Serif CJK SC", serif;
+  font-size: clamp(32px, 4.5vw, 40px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .sect-name {
+    background: linear-gradient(180deg, #1f1f1f 0%, #3d3a34 55%, #7b7264 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  body.darkmode .sect-name {
+    background: linear-gradient(180deg, #f5f2ea 0%, #d9d2c4 55%, #a89e8c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+.sect-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(220px, 60%);
+  margin: 16px auto 15px;
+}
+
+.sect-divider::before,
+.sect-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+
+.sect-divider::before {
+  background: linear-gradient(90deg, transparent, #c8bda9);
+}
+
+.sect-divider::after {
+  background: linear-gradient(90deg, #c8bda9, transparent);
+}
+
+.sect-divider span {
+  width: 6px;
+  height: 6px;
+  background: #a33a32;
+  transform: rotate(45deg);
+}
+
+.sect-alt {
+  margin: 0;
+  color: #555;
+  font-size: 18px;
+  letter-spacing: 0.07em;
+}
+
+.sect-abbr {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px 2px;
+  border: 1px solid #ddd3c2;
+  border-radius: 999px;
+  color: #a33a32;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.sect-roman {
+  margin: 8px 0 0;
+  color: #9a9385;
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+body.darkmode .sect-plaque {
+  border-color: #3b3934;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(208, 113, 103, 0.07), transparent 62%);
+}
+
+body.darkmode .sect-corner {
+  border-color: #6c6355;
+}
+
+body.darkmode .sect-divider::before {
+  background: linear-gradient(90deg, transparent, #5d5648);
+}
+
+body.darkmode .sect-divider::after {
+  background: linear-gradient(90deg, #5d5648, transparent);
+}
+
+body.darkmode .sect-divider span {
+  background: #c96a5f;
+}
+
+body.darkmode .sect-alt {
+  color: #c2c2c2;
+}
+
+body.darkmode .sect-abbr {
+  border-color: #4a453c;
+  color: #d07167;
+}
+
+body.darkmode .sect-roman {
+  color: #8f8f8f;
+}
+
+@media (max-width: 600px) {
+  .sect-hero {
+    padding: 22px 0 18px;
+  }
+
+  .sect-plaque {
+    padding: 32px 16px 28px;
+  }
+
+  .sect-name {
+    font-size: 26px;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+  }
+
+  .sect-alt {
+    font-size: 16px;
+    letter-spacing: 0.03em;
+  }
+
+  .sect-abbr {
+    font-size: 12px;
+  }
+
+  .sect-corner {
+    width: 12px;
+    height: 12px;
   }
 }

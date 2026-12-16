@@ -1910,3 +1910,23 @@ body.darkmode .sect-roman {
     height: 12px;
   }
 }
+
+/* ------------------------------------------------------------------
+   Homepage headings — Tinker-style Iowan Old Style serif
+   ------------------------------------------------------------------ */
+body.home-page h1,
+body.home-page h2,
+body.home-page h3,
+body.home-page h4,
+body.home-page h5,
+body.home-page h6 {
+  font-family: "Iowan Old Style", "Iowan Old Style BT", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif SC", serif;
+  font-weight: 600;
+}
+
+/* Align Invited Talks dates with News dates */
+body.home-page #invited-talks-content .lit {
+  font-size: 14px;
+  font-weight: 400;
+  color: grey;
+}

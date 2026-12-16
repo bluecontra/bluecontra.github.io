@@ -209,8 +209,8 @@ body {
 h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
   margin-bottom: 1.5rem;
-  font-family: 'DM Serif Display', serif;
-  font-weight: 400;
+  font-family: "Iowan Old Style", "Iowan Old Style BT", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif SC", serif;
+  font-weight: 600;
 }
 
 h1 {

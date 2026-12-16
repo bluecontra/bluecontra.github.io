@@ -12,9 +12,9 @@
 
 .blog-index-header h1 {
   margin: 0 0 6px;
-  font-family: 'DM Serif Display', 'Songti SC', 'Noto Serif SC', serif;
+  font-family: "Iowan Old Style", "Iowan Old Style BT", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif SC", serif;
   font-size: 3.6rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
   color: #222;
 }
@@ -144,9 +144,9 @@
 
 .blog-card-title {
   margin: 8px 0 0;
-  font-family: 'DM Serif Display', 'Songti SC', 'Noto Serif SC', serif;
+  font-family: "Iowan Old Style", "Iowan Old Style BT", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif SC", serif;
   font-size: 22px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.45;
   color: #222;
   transition: color 0.2s ease;
@@ -337,9 +337,9 @@ body.darkmode .blog-lang-switch a:focus {
 
 .blog-post-header h1 {
   margin: 10px 0 0;
-  font-family: 'DM Serif Display', 'Songti SC', 'Noto Serif SC', serif;
+  font-family: "Iowan Old Style", "Iowan Old Style BT", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif SC", serif;
   font-size: 3.3rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.4;
   color: #222;
 }
@@ -401,8 +401,8 @@ body.darkmode .blog-lang-switch a:focus {
 .blog-article h2,
 .blog-article h3,
 .blog-article h4 {
-  font-family: 'DM Serif Display', 'Songti SC', 'Noto Serif SC', serif;
-  font-weight: 400;
+  font-family: "Iowan Old Style", "Iowan Old Style BT", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif SC", serif;
+  font-weight: 600;
   color: #222;
 }
 

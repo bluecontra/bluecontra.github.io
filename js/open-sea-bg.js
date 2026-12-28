@@ -16,12 +16,13 @@ if (host) {
     persist: 'open-sea:homepage',
     species: [
       'blacktip',
-      'nurse',
+      'hammer',
       'dolphin',
       'turtle',
       'manta',
       'stingray',
       'eagleray',
+      'triggerfish',
       'jacks'
     ]
   });

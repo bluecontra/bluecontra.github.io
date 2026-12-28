@@ -1,6 +1,6 @@
 /*! Open Sea — https://github.com/rafaelcesartec/open-sea (MIT License, see js/open-sea.LICENSE).
  *    Local tweaks: light theme water colour OCEAN_DAY changed from #2f86ad to #ffffff
- *    for the homepage's white background; added the "stingray", "eagleray" and "nurse" species. */
+ *    for the homepage's white background; added the "stingray", "eagleray", "nurse", "triggerfish", "octopus" and "moray" species. */
 // src/school.ts
 var TURN = 7;
 var EASE = 6;
@@ -124,25 +124,28 @@ function stepSchool(s, animals, dt, random) {
 
 // src/sim.ts
 var M = 80;
-var shark = { plan: "shark", trunk: 0.8, sway: 0.05, surge: 0, whim: 1, stay: [30, 90] };
-var cetacean = { plan: "cetacean", widest: 0, snout: 0, fin: 0, trunk: 0.9, sway: 0.004, surge: 0, stay: [25, 80] };
+var shark = { plan: "shark", trunk: 0.8, sway: 0.05, surge: 0, whim: 1, stay: [5.625, 16.875] };
+var cetacean = { plan: "cetacean", widest: 0, snout: 0, fin: 0, trunk: 0.9, sway: 0.004, surge: 0, stay: [4.6875, 15] };
 var KINDS = [
   { ...shark, name: "white", length: 4.5 * M, girth: 40, widest: 0.33, snout: 0.62, fin: 83, reach: 125, speed: 62, beat: 2.6, turn: 0.6, sprint: 2.3, prey: ["blacktip", "dolphin", "turtle"], levels: [1, 2, 3] },
-  { ...shark, name: "hammer", length: 4 * M, girth: 24, widest: 0.34, snout: 0.5, fin: 44, reach: 80, speed: 86, beat: 2, turn: 0.6, sprint: 2.3, hammer: true, prey: ["blacktip", "jacks"], levels: [2, 3] },
+  { ...shark, name: "hammer", length: 4 * M, girth: 24, widest: 0.34, snout: 0.5, fin: 44, reach: 80, speed: 86, beat: 2, turn: 0.6, sprint: 2.3, hammer: true, prey: ["blacktip", "jacks"], levels: [1, 2] },
   { ...shark, name: "tiger", length: 3.8 * M, girth: 27, widest: 0.3, snout: 0.5, fin: 53, reach: 85, speed: 74, beat: 2.2, turn: 0.6, sprint: 2.3, prey: ["turtle", "blacktip", "jacks"], levels: [1, 2, 3] },
-  { ...shark, name: "blacktip", length: 1.6 * M, girth: 10, widest: 0.32, snout: 0.6, fin: 23, reach: 36, speed: 100, beat: 0.9, turn: 0.6, sprint: 2.3, whim: 1.3, prey: [], levels: [1, 2] },
+  { ...shark, name: "blacktip", length: 2.2 * M, girth: 14, widest: 0.32, snout: 0.6, fin: 32, reach: 50, speed: 100, beat: 0.9, turn: 0.6, sprint: 2.3, whim: 1.3, prey: [], levels: [1, 2] },
   { ...shark, name: "nurse", length: 2.8 * M, girth: 24, widest: 0.3, snout: 0.4, fin: 40, reach: 75, speed: 52, beat: 2.4, turn: 0.6, sprint: 1.8, whim: 0.8, group: [1, 2], prey: [], levels: [1, 2] },
-  { ...cetacean, name: "blue", length: 24 * M, girth: 0.06 * 24 * M, profile: [[0, 0.45], [0.05, 0.78], [0.15, 0.93], [0.35, 1], [0.6, 0.82], [0.8, 0.42], [0.9, 0.18]], reach: 330, speed: 128, beat: 6, turn: 0.8, sprint: 1.4, whim: 0.2, stay: [4, 14], prey: [], levels: [1, 2] },
+  { ...cetacean, name: "blue", length: 24 * M, girth: 0.06 * 24 * M, profile: [[0, 0.45], [0.05, 0.78], [0.15, 0.93], [0.35, 1], [0.6, 0.82], [0.8, 0.42], [0.9, 0.18]], reach: 330, speed: 128, beat: 6, turn: 0.8, sprint: 1.4, whim: 0.2, stay: [0.75, 2.625], prey: [], levels: [1, 2] },
   { ...cetacean, name: "orca", length: 7 * M, girth: 0.09 * 7 * M, profile: [[0, 0.4], [0.06, 0.8], [0.25, 1], [0.5, 0.9], [0.75, 0.45], [0.9, 0.17]], reach: 135, speed: 120, beat: 1.6, turn: 0.45, sprint: 2.5, whim: 1.2, prey: ["white", "tiger", "hammer", "blacktip", "dolphin", "manta"], levels: [1, 2] },
   { ...cetacean, name: "dolphin", length: 2.7 * M, girth: 0.093 * 2.7 * M, profile: [[0, 0.1], [0.05, 0.28], [0.09, 0.6], [0.3, 1], [0.55, 0.85], [0.78, 0.38], [0.9, 0.15]], reach: 50, speed: 140, beat: 0.8, turn: 0.3, sprint: 2.5, whim: 2.5, group: [2, 4], prey: ["jacks"], levels: [1, 2] },
-  { name: "turtle", plan: "turtle", length: 1.2 * M, girth: 32, widest: 0, snout: 0, fin: 0, profile: [[0, 0.25], [0.1, 0.32], [0.17, 0.8], [0.42, 1], [0.7, 0.75], [0.88, 0.3], [1, 0.05]], reach: 64, speed: 48, beat: 2.4, turn: 0.5, trunk: 1, sway: 0, surge: 0.35, sprint: 3, whim: 0.8, stay: [30, 80], prey: [], levels: [1, 2] },
-  { name: "manta", plan: "ray", length: 4.1 * M, girth: 2.75 * M, widest: 0, snout: 0, fin: 0, profile: [[0, 0.4], [0.06, 0.45], [0.33, 1], [0.58, 0.12], [0.63, 0.04], [1, 0.02]], reach: 2.75 * M + 10, speed: 76, beat: 3, turn: 0.6, trunk: 1, sway: 0.01, surge: 0.12, sprint: 1.7, whim: 0.7, stay: [30, 80], prey: [], levels: [1, 2] },
-  { name: "stingray", plan: "stingray", length: 3 * M, girth: 0.8 * M, widest: 0, snout: 0, fin: 0, profile: [[0, 0.12], [0.04, 0.4], [0.1, 0.68], [0.18, 0.88], [0.28, 1], [0.36, 0.99], [0.43, 0.85], [0.48, 0.6], [0.51, 0.25], [0.55, 0.08], [1, 0.02]], reach: 0.8 * M + 20, speed: 46, beat: 2.4, turn: 0.6, trunk: 1, sway: 0.01, surge: 0.12, sprint: 1.7, whim: 0.7, stay: [30, 80], prey: [], levels: [1, 2] },
-  { name: "eagleray", plan: "eagleray", length: 4.2 * M, girth: 1.15 * M, widest: 0, snout: 0, fin: 0, profile: [[0, 0.1], [0.03, 0.2], [0.08, 0.45], [0.15, 0.75], [0.22, 0.95], [0.27, 1], [0.31, 0.8], [0.34, 0.4], [0.37, 0.15], [0.42, 0.06], [1, 0.02]], reach: 1.15 * M + 20, speed: 72, beat: 1.9, turn: 0.65, trunk: 1, sway: 0.012, surge: 0.12, sprint: 2, whim: 0.9, group: [1, 3], stay: [25, 70], prey: [], levels: [1, 2] },
-  { name: "squid", plan: "squid", length: 8 * M, girth: 22, widest: 0, snout: 0, fin: 0, profile: [[0, 0.35], [0.03, 1.1], [0.07, 0.8], [0.15, 1], [0.25, 0.9], [0.3, 1.05], [0.36, 0.85], [0.45, 1], [0.52, 0.5], [0.6, 0.18], [1, 0.12]], reach: 42, speed: 40, beat: 2.5, turn: 0.3, trunk: 1, sway: 0.03, surge: 0.6, sprint: 2.5, whim: 0.5, stay: [25, 60], prey: [], levels: [2, 3] },
-  { name: "jacks", plan: "school", length: 0.6 * M, girth: 4, widest: 0, snout: 0, fin: 0, reach: 260, speed: 55, beat: 0.5, turn: 3.5, trunk: 1, sway: 0.1, surge: 0, sprint: 3, whim: 1, stay: [30, 70], prey: [], levels: [1, 2] },
-  { ...shark, name: "whaleshark", length: 12 * M, girth: 125, widest: 0.3, snout: 0.3, fin: 170, reach: 260, speed: 60, beat: 3, turn: 0.4, sprint: 1.6, whim: 0.3, stay: [40, 90], prey: [], levels: [1, 2] },
-  { ...cetacean, name: "humpback", length: 15 * M, girth: 0.1 * 15 * M, reach: 0.2 * 15 * M + 10, speed: 110, beat: 4, turn: 0.7, sprint: 1.6, whim: 0.4, stay: [15, 50], prey: [], levels: [1, 2] }
+  { name: "turtle", plan: "turtle", length: 1.2 * M, girth: 32, widest: 0, snout: 0, fin: 0, profile: [[0, 0.25], [0.1, 0.32], [0.17, 0.8], [0.42, 1], [0.7, 0.75], [0.88, 0.3], [1, 0.05]], reach: 64, speed: 48, beat: 2.4, turn: 0.5, trunk: 1, sway: 0, surge: 0.35, sprint: 3, whim: 0.8, depthScale: 0.55, stay: [5.625, 15], prey: [], levels: [1, 2] },
+  { name: "manta", plan: "ray", length: 4.1 * M, girth: 2.75 * M, widest: 0, snout: 0, fin: 0, profile: [[0, 0.4], [0.06, 0.45], [0.33, 1], [0.58, 0.12], [0.63, 0.04], [1, 0.02]], reach: 2.75 * M + 10, speed: 76, beat: 3, turn: 0.6, trunk: 1, sway: 0.01, surge: 0.12, sprint: 1.7, whim: 0.7, stay: [5.625, 15], prey: [], levels: [1, 2] },
+  { name: "stingray", plan: "stingray", length: 3 * M, girth: 0.8 * M, widest: 0, snout: 0, fin: 0, profile: [[0, 0.12], [0.04, 0.4], [0.1, 0.68], [0.18, 0.88], [0.28, 1], [0.36, 0.99], [0.43, 0.85], [0.48, 0.6], [0.51, 0.25], [0.55, 0.08], [1, 0.02]], reach: 0.8 * M + 20, speed: 46, beat: 2.4, turn: 0.6, trunk: 1, sway: 0.01, surge: 0.12, sprint: 1.7, whim: 0.7, stay: [5.625, 15], prey: [], levels: [1, 2] },
+  { name: "eagleray", plan: "eagleray", length: 4.2 * M, girth: 1.15 * M, widest: 0, snout: 0, fin: 0, profile: [[0, 0.1], [0.03, 0.2], [0.08, 0.45], [0.15, 0.75], [0.22, 0.95], [0.27, 1], [0.31, 0.8], [0.34, 0.4], [0.37, 0.15], [0.42, 0.06], [1, 0.02]], reach: 1.15 * M + 20, speed: 72, beat: 1.9, turn: 0.65, trunk: 1, sway: 0.012, surge: 0.12, sprint: 2, whim: 0.9, group: [1, 3], stay: [4.6875, 13.125], prey: [], levels: [1, 2] },
+  { name: "triggerfish", plan: "triggerfish", length: 1 * M, girth: 16, widest: 0, snout: 0, fin: 0, profile: [[0, 0.35], [0.08, 0.75], [0.22, 1], [0.45, 0.95], [0.68, 0.65], [0.82, 0.36], [0.9, 0.22], [1, 0.1]], reach: 34, speed: 60, beat: 1, turn: 0.9, trunk: 0.86, sway: 0.05, surge: 0.06, sprint: 2.1, whim: 1.7, stay: [3.75, 11.25], prey: [], levels: [1, 2] },
+  { name: "moray", plan: "moray", length: 1.8 * M, girth: 11, widest: 0, snout: 0, fin: 0, profile: [[0, 0.55], [0.04, 0.85], [0.1, 1], [0.25, 0.95], [0.55, 0.85], [0.78, 0.62], [0.92, 0.35], [1, 0.08]], reach: 34, speed: 42, beat: 1.4, turn: 0.6, trunk: 1, sway: 0, surge: 0.06, sprint: 2, whim: 1.1, stay: [5.625, 13.125], prey: [], levels: [1, 2] },
+  { name: "octopus", plan: "octopus", length: 1.5 * M, girth: 30, widest: 0, snout: 0, fin: 0, profile: [[0, 0.45], [0.08, 0.85], [0.18, 1], [0.3, 0.9], [0.42, 0.65], [0.55, 0.5], [0.75, 0.4], [1, 0.25]], reach: 72, speed: 36, beat: 2.4, turn: 0.8, trunk: 0.8, sway: 0.02, surge: 0.22, sprint: 2.2, whim: 0.7, stay: [4.6875, 13.125], prey: [], levels: [1, 2] },
+  { name: "squid", plan: "squid", length: 8 * M, girth: 22, widest: 0, snout: 0, fin: 0, profile: [[0, 0.35], [0.03, 1.1], [0.07, 0.8], [0.15, 1], [0.25, 0.9], [0.3, 1.05], [0.36, 0.85], [0.45, 1], [0.52, 0.5], [0.6, 0.18], [1, 0.12]], reach: 42, speed: 40, beat: 2.5, turn: 0.3, trunk: 1, sway: 0.03, surge: 0.6, sprint: 2.5, whim: 0.5, stay: [4.6875, 11.25], prey: [], levels: [2, 3] },
+  { name: "jacks", plan: "school", length: 0.6 * M, girth: 4, widest: 0, snout: 0, fin: 0, reach: 260, speed: 55, beat: 0.5, turn: 3.5, trunk: 1, sway: 0.1, surge: 0, sprint: 3, whim: 1, stay: [5.625, 13.125], prey: [], levels: [1, 2] },
+  { ...shark, name: "whaleshark", length: 12 * M, girth: 125, widest: 0.3, snout: 0.3, fin: 170, reach: 260, speed: 60, beat: 3, turn: 0.4, sprint: 1.6, whim: 0.3, stay: [7.5, 16.875], prey: [], levels: [1, 2] },
+  { ...cetacean, name: "humpback", length: 15 * M, girth: 0.1 * 15 * M, reach: 0.2 * 15 * M + 10, speed: 110, beat: 4, turn: 0.7, sprint: 1.6, whim: 0.4, stay: [2.8125, 9.375], prey: [], levels: [1, 2] }
 ];
 var STEP = 10;
 var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -252,6 +255,9 @@ var depthOf = (level) => (level - 1) / 2;
 var sizeOf = (depth) => 1 - 0.2 * depth;
 var deepIn = (k, random) => depthOf(k.levels[Math.floor(random() * k.levels.length)]);
 var APART = 0.25;
+var FADE_IN = 1.8;
+var FADE_OUT = 1.6;
+var OCTO_JET_SPEED = 190;
 var apart = (a, b) => Math.abs(a.depth - b.depth) >= APART;
 var fishDepth = (a, f) => Math.min(1, Math.max(0, a.depth + f.deep));
 function make(kind, x, y, heading, to, random) {
@@ -259,7 +265,7 @@ function make(kind, x, y, heading, to, random) {
   const trail = [];
   for (let back = STEP;back <= k.length * 1.25; back += STEP)
     trail.push({ x: x - Math.cos(heading) * back, y: y - Math.sin(heading) * back });
-  const a = { kind, x, y, heading, curve: 0, speed: k.speed, pace: 1, paceFor: 0, tight: 0, way: 0, wayFrom: 0, mode: "enter", modeFor: 0, prey: undefined, rest: 8 + random() * 12, to, stay: k.stay[0] + random() * (k.stay[1] - k.stay[0]), age: 0, seen: false, swum: random() * 500, trail, fish: [], depth: deepIn(k, random), dive: deepIn(k, random) };
+  const a = { kind, x, y, heading, curve: 0, speed: k.speed, pace: 1, paceFor: 0, tight: 0, way: 0, wayFrom: 0, mode: "enter", modeFor: 0, prey: undefined, rest: 8 + random() * 12, to, stay: k.stay[0] + random() * (k.stay[1] - k.stay[0]), age: 0, seen: false, fade: 1, swum: random() * 500, trail, fish: [], depth: deepIn(k, random), dive: deepIn(k, random) };
   if (k.plan === "school") {
     for (let i = 0;i < 80; i += 1) {
       const back = Math.sqrt(random()) * 380;
@@ -287,14 +293,16 @@ function arrive(sea, random) {
     return;
   const k = KINDS[kind];
   const others = sea.animals.filter((o) => KINDS[o.kind].plan !== "school").map((o) => ({ o, discs: discsOf(o) }));
+  const maxPod = k.group === undefined ? 1 : k.group[1];
+  const spacing = k.reach * 1.8;
+  const spread = spacing * (maxPod - 1) / 2;
+  const margin = Math.min(sea.w * 0.35, sea.h * 0.35, Math.max(k.reach, k.length * 0.5) + spread + 60);
   for (let tries = 0;tries < 8; tries += 1) {
-    const edge = Math.floor(random() * 4);
-    const along = 0.1 + random() * 0.8;
-    const off = 20 + k.reach + random() * 120;
-    const x = edge === 0 ? -off : edge === 1 ? sea.w + off : along * sea.w;
-    const y = edge === 2 ? -off : edge === 3 ? sea.h + off : along * sea.h;
-    const to = { x: sea.w * (0.2 + random() * 0.6), y: sea.h * (0.2 + random() * 0.6) };
-    const heading = Math.atan2(to.y - y, to.x - x);
+    const x = margin + random() * Math.max(1, sea.w - 2 * margin);
+    const y = margin + random() * Math.max(1, sea.h - 2 * margin);
+    const heading = random() * Math.PI * 2;
+    const reachTo = k.length * (1.5 + random());
+    const to = { x: clamp(x + Math.cos(heading) * reachTo, sea.w * 0.1, sea.w * 0.9), y: clamp(y + Math.sin(heading) * reachTo, sea.h * 0.1, sea.h * 0.9) };
     const path = [];
     for (let d = -k.length;d <= k.length; d += 40)
       path.push({ x: x + Math.cos(heading) * d, y: y + Math.sin(heading) * d });
@@ -302,31 +310,36 @@ function arrive(sea, random) {
     if (!clear)
       continue;
     const pod = k.group === undefined ? 1 : k.group[0] + Math.floor(random() * (k.group[1] - k.group[0] + 1));
-    const spacing = k.reach * 1.8;
     const perp = [-Math.sin(heading), Math.cos(heading)];
     let stay;
     for (let i = 0; i < pod; i += 1) {
       const slot = i - (pod - 1) / 2;
       const lateral = slot * spacing;
       const back = Math.abs(slot) * spacing * 0.25;
-      const px = x + perp[0] * lateral - Math.cos(heading) * back;
-      const py = y + perp[1] * lateral - Math.sin(heading) * back;
-      const pto = { x: to.x + perp[0] * lateral * 0.45, y: to.y + perp[1] * lateral * 0.45 };
+      const px = clamp(x + perp[0] * lateral - Math.cos(heading) * back, 40, sea.w - 40);
+      const py = clamp(y + perp[1] * lateral - Math.sin(heading) * back, 40, sea.h - 40);
+      const pto = { x: clamp(to.x + perp[0] * lateral * 0.45, sea.w * 0.05, sea.w * 0.95), y: clamp(to.y + perp[1] * lateral * 0.45, sea.h * 0.05, sea.h * 0.95) };
       const a = make(kind, px, py, heading, pto, random);
+      a.mode = "roam";
+      a.seen = true;
+      a.fade = 0;
       if (stay === undefined)
         stay = a.stay;
       else
         a.stay = stay;
       sea.animals.push(a);
     }
-    if (k.name === "nurse" && jacksKind >= 0 && sea.allowed.has(jacksKind) && !sea.animals.some((o) => o.kind === jacksKind)) {
+    if (k.name === "hammer" && jacksKind >= 0 && sea.allowed.has(jacksKind) && !sea.animals.some((o) => o.kind === jacksKind)) {
       const kj = KINDS[jacksKind];
       const side = random() < 0.5 ? 1 : -1;
       const lateral = side * (pod * spacing * 0.5 + k.reach + 80);
-      const jx = x + perp[0] * lateral - Math.cos(heading) * k.length * 0.3;
-      const jy = y + perp[1] * lateral - Math.sin(heading) * k.length * 0.3;
-      const jto = { x: to.x + perp[0] * side * 160, y: to.y + perp[1] * side * 160 };
+      const jx = clamp(x + perp[0] * lateral - Math.cos(heading) * k.length * 0.3, 40, sea.w - 40);
+      const jy = clamp(y + perp[1] * lateral - Math.sin(heading) * k.length * 0.3, 40, sea.h - 40);
+      const jto = { x: clamp(to.x + perp[0] * side * 160, sea.w * 0.05, sea.w * 0.95), y: clamp(to.y + perp[1] * side * 160, sea.h * 0.05, sea.h * 0.95) };
       const j = make(jacksKind, jx, jy, heading, jto, random);
+      j.mode = "roam";
+      j.seen = true;
+      j.fade = 0;
       if (stay !== undefined)
         j.stay = stay;
       sea.animals.push(j);
@@ -355,7 +368,7 @@ function stepSea(sea, dt, tile, random = Math.random) {
     const discs = discsOf(a);
     if (!a.seen && discs.some((c) => inView(c, -c.r * 0.5)))
       a.seen = true;
-    const gone = a.stay < Infinity && (a.seen && discs.every((c) => !inView(c, c.r + tile)) || !a.seen && a.age > 40);
+    const gone = a.stay < Infinity && (a.mode === "leave" && (a.fade === undefined ? 1 : a.fade) <= 0 || a.seen && discs.every((c) => !inView(c, c.r + tile)) || !a.seen && a.age > 40);
     if (gone) {
       sea.gone = a.kind;
       for (const o of sea.animals)
@@ -379,6 +392,73 @@ function stepSea(sea, dt, tile, random = Math.random) {
     s.paceFor -= dt;
     s.rest -= dt;
     s.stay -= dt;
+    if (s.fade === undefined)
+      s.fade = 1;
+    if (s.mode === "leave")
+      s.fade = Math.max(0, s.fade - dt / FADE_OUT);
+    else if (s.fade < 1)
+      s.fade = Math.min(1, s.fade + dt / FADE_IN);
+    if (k.name === "octopus") {
+      if (s.octWait === undefined)
+        s.octWait = 2 + random() * 6;
+      if (s.octJet === undefined)
+        s.octJet = 0;
+      if (s.mode === "leave") {
+        s.octJet = 0;
+        s.speed += (k.speed * 0.4 - s.speed) * Math.min(1, dt * 2);
+        s.swum += s.speed * dt;
+      } else if (s.stay <= 0) {
+        s.mode = "leave";
+        s.octJet = 0;
+      } else if (s.octJet > 0) {
+        s.octJet -= dt;
+        s.speed += (OCTO_JET_SPEED - s.speed) * Math.min(1, dt * 8);
+        s.swum += s.speed * dt;
+        if (s.octJet <= 0) {
+          s.octWait = 5 + random() * 13;
+          s.speed = 0;
+        }
+      } else {
+        s.octWait -= dt;
+        s.speed *= Math.max(0, 1 - dt * 6);
+        s.swum += 9 * dt;
+        if (s.octWait <= 0) {
+          const dashLen = OCTO_JET_SPEED * 1.1;
+          let dir = 0, ok = false;
+          for (let t = 0; t < 6; t += 1) {
+            dir = random() * Math.PI * 2;
+            const tx = s.x + Math.cos(dir) * dashLen;
+            const ty = s.y + Math.sin(dir) * dashLen;
+            if (tx > sea.w * 0.06 && tx < sea.w * 0.94 && ty > sea.h * 0.08 && ty < sea.h * 0.92) {
+              ok = true;
+              break;
+            }
+          }
+          if (!ok)
+            dir = Math.atan2(sea.h * 0.5 - s.y, sea.w * 0.5 - s.x);
+          s.heading = dir;
+          s.octJet = 0.8 + random() * 0.7;
+        }
+      }
+      if (random() < 0.04 * dt)
+        s.dive = deepIn(k, random);
+      s.depth += clamp(s.dive - s.depth, -0.1 * dt, 0.1 * dt);
+      const go = s.speed * dt;
+      if (go > 0.01) {
+        s.trail.unshift({ x: s.x, y: s.y });
+        s.x += Math.cos(s.heading) * go;
+        s.y += Math.sin(s.heading) * go;
+        let length = 0;
+        for (let i = 1; i < s.trail.length; i += 1) {
+          length += Math.hypot(s.trail[i].x - s.trail[i - 1].x, s.trail[i].y - s.trail[i - 1].y);
+          if (length > k.length * 1.25) {
+            s.trail.length = i + 1;
+            break;
+          }
+        }
+      }
+      continue;
+    }
     if (s.paceFor <= 0)
       s.pace = 1;
     const chaser = sea.animals.find((o) => o.mode === "chase" && o.prey === s);
@@ -474,7 +554,7 @@ function stepSea(sea, dt, tile, random = Math.random) {
       if (k.name === "jacks") {
         let nx = 0, ny = 0, hvx = 0, hvy = 0, nurses = 0;
         for (const o of sea.animals) {
-          if (o !== s && KINDS[o.kind].name === "nurse" && o.mode !== "leave") {
+          if (o !== s && KINDS[o.kind].name === "hammer" && o.mode !== "leave") {
             nx += o.x;
             ny += o.y;
             hvx += Math.cos(o.heading);
@@ -568,11 +648,24 @@ function stepSea(sea, dt, tile, random = Math.random) {
     } else {
       s.way = 0;
     }
-    if (random() < 0.04 * dt)
-      s.dive = deepIn(k, random);
-    if (s.mode === "chase" && s.prey !== undefined)
-      s.dive = s.prey.depth;
-    s.depth += clamp(s.dive - s.depth, -0.1 * dt, 0.1 * dt);
+    if (k.name === "turtle") {
+      if (s.turtleWait === undefined)
+        s.turtleWait = 4 + random() * 8;
+      if (s.mode !== "leave") {
+        s.turtleWait -= dt;
+        if (s.turtleWait <= 0) {
+          s.dive = s.dive > 0.25 ? 0 : 0.5;
+          s.turtleWait = 10 + random() * 8;
+        }
+      }
+      s.depth += clamp(s.dive - s.depth, -0.1 * dt, 0.1 * dt);
+    } else {
+      if (random() < 0.04 * dt)
+        s.dive = deepIn(k, random);
+      if (s.mode === "chase" && s.prey !== undefined)
+        s.dive = s.prey.depth;
+      s.depth += clamp(s.dive - s.depth, -0.1 * dt, 0.1 * dt);
+    }
     const want = k.speed * s.pace;
     s.speed += (want - s.speed) * (1 - Math.exp(-dt / (want > s.speed ? 0.3 : 1)));
     const ease = s.speed * dt / (tightest * Math.max(k.length * 0.15, tightest * 0.3));
@@ -1522,6 +1615,275 @@ function drawEagleRay(ctx, a, tile) {
   }
 }
 
+
+// Local additions: titan triggerfish and octopus.
+function drawTriggerfish(ctx, a, tile) {
+  void tile;
+  const k = KINDS[a.kind];
+  const pose = poseOf(a);
+  const phase = strokes(a) % 1;
+  const flip = pose.fx < 0 ? -1 : 1;
+  const P = (u, v) => at(pose, -u, -v * flip);
+  const poly = (pts) => {
+    ctx.beginPath();
+    pts.forEach(([u, v], i) => {
+      const [x, y] = P(u, v);
+      if (i === 0)
+        ctx.moveTo(x, y);
+      else
+        ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+  };
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  const swish = 0.22 * Math.sin(2 * Math.PI * phase);
+  const cs = Math.cos(swish), sn = Math.sin(swish);
+  const pivot = [61.5, 2];
+  const R = ([u, v]) => {
+    const du = u - pivot[0], dv = v - pivot[1];
+    return [pivot[0] + du * cs - dv * sn, pivot[1] + du * sn + dv * cs];
+  };
+  const TAIL = [[61, 8], [68, 16], [76, 23], [80, 22], [78, 10], [77, 2], [78, -7], [80, -15], [75, -14], [68, -8], [61, -3]];
+  poly(TAIL.map(R));
+  ctx.fillStyle = "#55654f";
+  ctx.fill();
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = "#3f4d3c";
+  ctx.stroke();
+  ctx.beginPath();
+  [[80, 22], [78, 10], [77, 2], [78, -7], [80, -15]].map(R).forEach(([u, v], i) => {
+    const [x, y] = P(u, v);
+    if (i === 0)
+      ctx.moveTo(x, y);
+    else
+      ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = "rgba(206, 199, 150, 0.7)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  poly([[37, -9], [42, -19], [50, -23], [57, -20], [59, -9], [50, -11]]);
+  ctx.fillStyle = "#56664f";
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "#3f4c3a";
+  ctx.stroke();
+  poly([[24, 25], [25, 40], [30, 45], [34, 30], [42, 33], [51, 30], [57, 22], [58, 14], [48, 21], [36, 24]]);
+  ctx.fillStyle = "#4f5f4a";
+  ctx.fill();
+  ctx.lineWidth = 1.1;
+  ctx.strokeStyle = "#384633";
+  ctx.stroke();
+  const BODY = [[0, 7], [2, 13], [8, 19], [16, 24], [26, 27], [36, 27], [46, 23], [54, 16], [60, 9], [63, 5], [63, 0], [60, -3], [54, -7], [46, -10], [36, -12], [26, -12], [16, -9], [8, -3], [3, 2]];
+  const grad = ctx.createLinearGradient(...P(30, 28), ...P(30, -13));
+  grad.addColorStop(0, "#5b6b52");
+  grad.addColorStop(0.55, "#7a8973");
+  grad.addColorStop(1, "#94a288");
+  poly(BODY);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = "#3f4c3a";
+  ctx.stroke();
+  ctx.save();
+  poly(BODY);
+  ctx.clip();
+  ctx.beginPath();
+  ctx.moveTo(...P(9, 30));
+  ctx.lineTo(...P(17, 26));
+  ctx.lineTo(...P(16, -14));
+  ctx.lineTo(...P(8, -10));
+  ctx.closePath();
+  ctx.fillStyle = "rgba(35, 45, 35, 0.62)";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(...P(52, 20));
+  ctx.lineTo(...P(57, 16));
+  ctx.lineTo(...P(57, -8));
+  ctx.lineTo(...P(52, -9));
+  ctx.closePath();
+  ctx.fillStyle = "rgba(35, 45, 35, 0.38)";
+  ctx.fill();
+  ctx.restore();
+  poly([[33, 8], [24, 1], [27, 10], [34, 13]]);
+  ctx.fillStyle = "#6f7f6a";
+  ctx.fill();
+  ctx.lineWidth = 0.9;
+  ctx.strokeStyle = "#42503e";
+  ctx.stroke();
+  const eye = P(12.5, 13);
+  ctx.beginPath();
+  ctx.arc(eye[0], eye[1], 4.3, 0, Math.PI * 2);
+  ctx.fillStyle = "#d9dcc9";
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "#42503e";
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(eye[0], eye[1], 2.3, 0, Math.PI * 2);
+  ctx.fillStyle = "#1e241c";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(...P(0.5, 7));
+  ctx.lineTo(...P(4.5, 5));
+  ctx.strokeStyle = "rgba(30, 38, 28, 0.7)";
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+}
+function drawOctopus(ctx, a, tile) {
+  void tile;
+  const k = KINDS[a.kind];
+  const pose = poseOf(a);
+  const phase = strokes(a) % 1;
+  const L = k.length;
+  const g = k.girth;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  const ARM_ANG = [-1.32, -0.9, -0.48, -0.14, 0.14, 0.48, 0.9, 1.32];
+  const ARM_LEN = [0.58, 0.46, 0.63, 0.5, 0.5, 0.63, 0.46, 0.58];
+  for (let j = 0; j < 8; j += 1) {
+    const a0 = -0.36 * L;
+    const o0 = (j - 3.5) * g * 0.13;
+    const armLen = ARM_LEN[j] * L;
+    const baseAng = ARM_ANG[j];
+    const N = 14;
+    const ds = armLen / N;
+    const pts = [];
+    let al = a0, ou = o0;
+    for (let s = 0; s <= N; s += 1) {
+      pts.push(at(pose, al, ou));
+      if (s === N) break;
+      const t = (s + 0.5) / N;
+      const wave = 0.42 * t * Math.sin(2 * Math.PI * (phase - 0.85 * t + j * 0.19));
+      const curl = 0.22 * Math.sign(baseAng === 0 ? 1 : baseAng) * t;
+      const ang = baseAng + wave + curl;
+      al -= Math.cos(ang) * ds;
+      ou += Math.sin(ang) * ds;
+    }
+    ctx.strokeStyle = j % 2 === 0 ? "#8c4a3a" : "#94503d";
+    for (let s = 0; s < N; s += 1) {
+      const t = (s + 0.5) / N;
+      ctx.lineWidth = Math.max(2.4, g * 0.46 * Math.pow(1 - t, 0.8));
+      ctx.beginPath();
+      ctx.moveTo(pts[s][0], pts[s][1]);
+      ctx.lineTo(pts[s + 1][0], pts[s + 1][1]);
+      ctx.stroke();
+    }
+  }
+  const pts = [];
+  const N = 28;
+  const cAlong = -0.16 * L, aAlong = 0.3 * L;
+  for (let i = 0; i <= N; i += 1) {
+    const t = i / N * Math.PI * 2;
+    const al = cAlong + Math.cos(t) * aAlong;
+    let ou = Math.sin(t) * g;
+    ou *= 1 - 0.12 * Math.max(0, Math.cos(t));
+    pts.push(at(pose, al, ou));
+  }
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(...at(pose, cAlong, -g), ...at(pose, cAlong, g));
+  grad.addColorStop(0, "#73382c");
+  grad.addColorStop(0.5, "#93503e");
+  grad.addColorStop(1, "#73382c");
+  ctx.fillStyle = "#834434";
+  ctx.fill();
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = "#51261f";
+  ctx.stroke();
+  for (const side of [-1, 1]) {
+    const [x, y] = at(pose, -0.33 * L, side * g * 0.78);
+    ctx.beginPath();
+    ctx.arc(x, y, 3.4, 0, Math.PI * 2);
+    ctx.fillStyle = "#2e1a16";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+    ctx.fillStyle = "#d9c7a8";
+    ctx.fill();
+  }
+}
+
+
+// Local addition: moray eel with a ribbon-like travelling body wave.
+function drawMoray(ctx, a, tile) {
+  void tile;
+  const k = KINDS[a.kind];
+  const frames = spineOf(a);
+  if (frames.length < 3)
+    return;
+  const phase = strokes(a) % 1;
+  const L = k.length;
+  const amp = L * 0.1;
+  const shifted = frames.map((f) => {
+    const u = f.u;
+    const wave = amp * Math.pow(u, 0.8) * Math.sin(2 * Math.PI * (phase - 1.5 * u));
+    return { x: f.x - f.fy * wave, y: f.y + f.fx * wave, fx: f.fx, fy: f.fy, w: f.w, u: f.u };
+  });
+  const bodyPath = (share) => {
+    ctx.beginPath();
+    shifted.forEach((f, i) => {
+      const [x, y] = at(f, 0, f.w * share);
+      if (i === 0)
+        ctx.moveTo(x, y);
+      else
+        ctx.lineTo(x, y);
+    });
+    for (let i = shifted.length - 1; i >= 0; i -= 1) {
+      const [x, y] = at(shifted[i], 0, -shifted[i].w * share);
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  };
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  bodyPath(1);
+  ctx.fillStyle = "#8b8470";
+  ctx.fill();
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = "#433d31";
+  ctx.stroke();
+  bodyPath(0.62);
+  ctx.fillStyle = "#5a5544";
+  ctx.fill();
+  ctx.beginPath();
+  shifted.forEach((f, i) => {
+    const [x, y] = at(f, 0, 0);
+    if (i === 0)
+      ctx.moveTo(x, y);
+    else
+      ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = "rgba(190, 186, 150, 0.35)";
+  ctx.lineWidth = Math.max(2, k.girth * 0.28);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(212, 208, 178, 0.75)";
+  for (let i = 4; i < shifted.length - 2; i += 4) {
+    const f = shifted[i];
+    const off = ((i * 7) % 5 - 2) * 0.28 * f.w;
+    const [x, y] = at(f, 0, off);
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(1.4, k.girth * 0.18), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const hf = frames[Math.min(2, frames.length - 1)];
+  const ew = near(frames, 0.06).w;
+  for (const side of [-1, 1]) {
+    const [x, y] = at(hf, 0, side * ew * 0.55);
+    ctx.beginPath();
+    ctx.arc(x, y, 2.6, 0, Math.PI * 2);
+    ctx.fillStyle = "#d2ccb0";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, y, 1.3, 0, Math.PI * 2);
+    ctx.fillStyle = "#1d1c16";
+    ctx.fill();
+  }
+}
+
 // src/draw/school.ts
 var BACK = "#46545d";
 var FLANK2 = "#a3afb5";
@@ -2102,31 +2464,31 @@ contour.forEach(([b, y], i) => {
   ticks.push([[b, y], [b + cb / d * RING, y - y / d * RING]]);
 });
 var HEAD3 = [
-  [0, 0],
-  [0.7, 2.4],
-  [2, 4],
-  [4, 5.3],
-  [6.5, 6.1],
-  [9, 6.2],
-  [11.5, 5.4],
-  [13.5, 4.8],
-  [16, 5.4],
-  [19, 7],
-  [22, 8.8],
+  [-4.16, 0],
+  [-3.348, 2.4],
+  [-1.84, 4],
+  [0.48, 5.3],
+  [3.38, 6.1],
+  [6.28, 6.2],
+  [9.18, 5.4],
+  [11.5, 4.8],
+  [14.4, 5.4],
+  [17.88, 7],
+  [21.36, 8.8],
   [26, 10]
 ];
 var CROWN2 = [
-  [[3.4, -3.4], [3.4, 3.4]],
-  [[1, 0], [5.8, 0]],
-  [[5.8, 0], [8.8, 3.6]],
-  [[5.8, 0], [8.8, -3.6]],
-  [[8.8, -4.8], [8.8, 4.8]]
+  [[-0.216, -3.4], [-0.216, 3.4]],
+  [[-3, 0], [2.568, 0]],
+  [[2.568, 0], [6.048, 3.6]],
+  [[2.568, 0], [6.048, -3.6]],
+  [[6.048, -4.8], [6.048, 4.8]]
 ];
 var NECK = 26;
-var FLIP = 0.42 * L;
+var FLIP = 0.48 * L;
 var SHOULDER = [27, 24];
 var FLIP_W = [[0, 7], [0.12, 8], [0.3, 7.8], [0.55, 6.6], [0.78, 4.9], [0.9, 3.2], [0.97, 1.6], [1, 0.5]];
-var REAR = 0.17 * L;
+var REAR = 0.2 * L;
 var REAR_ROOT = [78, 13];
 var REAR_W = [[0, 5], [0.25, 6], [0.6, 5], [0.85, 3], [1, 0.8]];
 var SWEEP = [
@@ -2221,7 +2583,7 @@ function drawTurtle(ctx, a, tile) {
   ctx.fillStyle = EYE;
   for (const side of [1, -1]) {
     ctx.beginPath();
-    ctx.arc(...P(...swing(6.4, side * 5)), 1.15, 0, Math.PI * 2);
+    ctx.arc(...P(...swing(3.264, side * 5)), 1.15, 0, Math.PI * 2);
     ctx.fill();
   }
   const rate = (ride(SWEEP, phase + 0.01) - ride(SWEEP, phase - 0.01)) / 0.02;
@@ -2333,6 +2695,9 @@ var DRAW = {
   ray: drawRay,
   stingray: drawStingray,
   eagleray: drawEagleRay,
+  triggerfish: drawTriggerfish,
+  octopus: drawOctopus,
+  moray: drawMoray,
   squid: drawSquid,
   school: drawSchool
 };
@@ -2381,6 +2746,9 @@ var LABELS = {
   tiger: ["Tiger", "Tiger shark", "#7b8580"],
   blacktip: ["Blacktip", "Blacktip shark", "#8b877b"],
   nurse: ["Nurse shark", "Nurse shark", "#6c6355"],
+  triggerfish: ["Triggerfish", "Titan triggerfish", "#6e7c69"],
+  octopus: ["Octopus", "Octopus", "#834434"],
+  moray: ["Moray eel", "Moray eel", "#8b8470"],
   blue: ["Blue whale", "Blue whale", "#6d8799"],
   orca: ["Orca", "Orca", "#2a2d31"],
   dolphin: ["Dolphin", "Dolphin", "#7d858c"],
@@ -2396,7 +2764,7 @@ var LABELS = {
 var GROUPS = [
   ["Sharks", ["white", "hammer", "tiger", "blacktip", "whaleshark", "nurse"]],
   ["Mammals", ["blue", "orca", "dolphin", "humpback"]],
-  ["Others", ["turtle", "manta", "stingray", "eagleray", "squid", "jacks"]]
+  ["Others", ["turtle", "manta", "stingray", "eagleray", "triggerfish", "octopus", "moray", "squid", "jacks"]]
 ];
 var ORDER = GROUPS.flatMap(([, names]) => names);
 var TUNE = [["contrast", "Contrast", 2], ["glow", "Glow", 1], ["wake", "Wake", 1], ["scanlines", "Scanlines", 1], ["grain", "Grain", 0.4]];
@@ -3078,6 +3446,7 @@ function mountOpenSea(host, options = {}) {
   let cols = 0;
   let rows = 0;
   let deep = new Float32Array(0);
+  let fades = new Float32Array(0);
   let watch;
   let panel;
   function rules() {
@@ -3179,6 +3548,7 @@ function mountOpenSea(host, options = {}) {
     low.width = cols;
     low.height = rows;
     deep = new Float32Array(cols * rows);
+    fades = new Float32Array(cols * rows);
     still.width = canvas.width;
     still.height = canvas.height;
     stillWater();
@@ -3240,7 +3610,7 @@ function mountOpenSea(host, options = {}) {
     const [w, h] = [x1 - x0, y1 - y0];
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(x0, y0, w, h);
-    const z = sizeOf(a.depth);
+    const z = k.depthScale !== undefined ? 1 - k.depthScale * a.depth : sizeOf(a.depth);
     c.setTransform(s * z, 0, 0, s * z, s * (1 - z) * a.x - left * s, s * (1 - z) * a.y - top * s);
     c.imageSmoothingEnabled = tile === 0;
     c.lineJoin = "round";
@@ -3272,10 +3642,15 @@ function mountOpenSea(host, options = {}) {
     c.globalAlpha = 1;
     c.globalCompositeOperation = "source-over";
     onto.setTransform(1, 0, 0, 1, 0, 0);
+    const fade = tile === 0 && a.fade !== undefined ? a.fade : 1;
+    if (fade < 1)
+      onto.globalAlpha = fade;
     if (blur >= 0.5)
       onto.filter = `blur(${blur.toFixed(1)}px)`;
     onto.drawImage(c.canvas, x0, y0, w, h, x0, y0, w, h);
     onto.filter = "none";
+    if (fade < 1)
+      onto.globalAlpha = 1;
     return [x0, y0, w, h];
   }
   function paint() {
@@ -3296,6 +3671,7 @@ function mountOpenSea(host, options = {}) {
     lctx.setTransform(1, 0, 0, 1, 0, 0);
     lctx.clearRect(0, 0, cols, rows);
     deep.fill(0);
+    fades.fill(1);
     for (const a of animals) {
       const box = lay(lctx, lowLayerCtx, a, tu, 1 / tu, v.left, v.top, 0);
       if (box === undefined)
@@ -3304,8 +3680,10 @@ function mountOpenSea(host, options = {}) {
       const body = lowLayerCtx.getImageData(x0, y0, w, h).data;
       for (let y = 0;y < h; y += 1)
         for (let x = 0;x < w; x += 1)
-          if (body[(y * w + x) * 4 + 3] >= 128)
+          if (body[(y * w + x) * 4 + 3] >= 128) {
             deep[(y0 + y) * cols + x0 + x] = a.depth;
+            fades[(y0 + y) * cols + x0 + x] = a.fade === undefined ? 1 : a.fade;
+          }
     }
     const px = lctx.getImageData(0, 0, cols, rows).data;
     const size = cell * scale;
@@ -3324,7 +3702,7 @@ function mountOpenSea(host, options = {}) {
         const [cr, cg, cb] = [px[i], px[i + 1], px[i + 2]];
         const x = c * size;
         const y = r * size;
-        ctx.globalAlpha = 1 - deep[r * cols + c] * CLEAR;
+        ctx.globalAlpha = (1 - deep[r * cols + c] * CLEAR) * fades[r * cols + c];
         ctx.fillStyle = rgb(cr * shade, cg * shade, cb * shade);
         ctx.fillRect(x + inset, y + inset, size - 2 * inset, size - 2 * inset);
         const g = tiles.glyph[tile];
@@ -3366,6 +3744,10 @@ function mountOpenSea(host, options = {}) {
           stay: a.stay,
           age: a.age,
           seen: a.seen,
+          fade: a.fade,
+          octWait: a.octWait,
+          octJet: a.octJet,
+          turtleWait: a.turtleWait,
           swum: a.swum,
           trail: a.trail,
           fish: a.fish,
@@ -3410,6 +3792,10 @@ function mountOpenSea(host, options = {}) {
           stay: a.stay,
           age: a.age,
           seen: a.seen,
+          fade: typeof a.fade === "number" ? a.fade : 1,
+          octWait: typeof a.octWait === "number" ? a.octWait : undefined,
+          octJet: typeof a.octJet === "number" ? a.octJet : undefined,
+          turtleWait: typeof a.turtleWait === "number" ? a.turtleWait : undefined,
           swum: a.swum,
           trail: a.trail,
           fish: Array.isArray(a.fish) ? a.fish : [],

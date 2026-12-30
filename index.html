@@ -80,18 +80,15 @@
 
         <!-- 顶部导航栏 -->
         <div class="navbar">
-          <div class="sbr-race">
-            <canvas id="sbr-canvas" width="210" height="50" role="img"
-                    aria-label="Pixel-art animation of Johnny Joestar on Slow Dancer racing Gyro Zeppeli on Valkyrie across a dusk desert.">
-              Johnny Joestar and Gyro Zeppeli race across a dusk desert.
-            </canvas>
-          </div>
+          <img class="nav-pair" src="/images/gyro-johnny.png" width="76" height="46" alt="">
           <span class="dark-toggle" onclick="setDarkMode(true)" id="darkBtnTop">🌑</span>
           <span class="dark-toggle" onclick="setDarkMode(false)" id="lightBtnTop" style="display: none;">☀️</span>
           <a href="/" class="active">Home</a>
           <a href="/archives">Publications</a>
-          <a href="/cultivation">Cultivation (Group)</a>
-          <a href="/blog/">Mind Trash (Logs)</a>
+          <span class="nav-secondary">
+            <a href="/cultivation">Cultivation (Group)</a>
+            <a href="/blog/">Mind Trash (Logs)</a>
+          </span>
         </div>
 
 <!--         <p style="text-align: center; color: grey; font-size: 12px; margin-bottom: 20px;">
@@ -1270,7 +1267,6 @@
   </script>
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">▲</button>
   <script src="/js/back-to-top.js"></script>
-  <script src="/js/sbr-race.js"></script>
   <script type="module" src="/js/open-sea-bg.js"></script>
   <script src="/js/page-fade.js"></script>
 </body>

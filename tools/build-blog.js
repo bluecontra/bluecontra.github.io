@@ -346,12 +346,15 @@ ${opts.sea ? '  <div id="sea-bg" aria-hidden="true"></div>\n' : ''}${MARKER}
   <div class="container">
 
     <div class="navbar">
+      <img class="nav-pair" src="/images/gyro-johnny.png" width="76" height="46" alt="">
       <span class="dark-toggle" onclick="setDarkMode(true)" id="darkBtnTop">🌑</span>
       <span class="dark-toggle" onclick="setDarkMode(false)" id="lightBtnTop" style="display: none;">☀️</span>
       <a href="/">Home</a>
       <a href="/archives">Publications</a>
-      <a href="/cultivation">Cultivation (Group)</a>
-      <a href="${escapeHtml(blogHref)}" class="active">Mind Trash (Logs)</a>
+      <span class="nav-secondary">
+        <a href="/cultivation">Cultivation (Group)</a>
+        <a href="${escapeHtml(blogHref)}" class="active">Mind Trash (Logs)</a>
+      </span>
     </div>
 
     <script>

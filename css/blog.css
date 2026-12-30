@@ -512,6 +512,21 @@ body.darkmode .blog-article h3.bibtex-heading {
   margin-bottom: 6px;
 }
 
+.blog-article details.discussion-item > summary {
+  font-size: 16px;
+}
+
+.blog-article details.discussion-item > summary > h3 {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+body.darkmode .blog-article details.discussion-item > summary > h3 {
+  color: inherit;
+}
+
 .blog-article details > summary::marker {
   color: #5a9a6e;
 }
@@ -717,8 +732,234 @@ body.darkmode .blog-article p > em:only-child {
   overflow-y: hidden;
 }
 
+/* Key equations: a soft yellow background replaces the former \boxed frame. */
+.blog-article .math-highlight {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.2em auto;
+  padding: 0.7em 0.4em;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #fffbe8;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-article .math-highlight > p.katex-block {
+  margin: 0;
+}
+
+.blog-article .math-highlight .katex-display {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+body.darkmode .blog-article .math-highlight {
+  background: rgba(255, 224, 130, 0.08);
+}
+
+/* Actual training loss: same geometry as math-highlight, lavender background. */
+.blog-article .loss-highlight {
+  background: #f4efff;
+}
+
+.blog-article .loss-highlight > p.katex-block + p.katex-block {
+  margin-top: 0.65em;
+}
+
+body.darkmode .blog-article .loss-highlight {
+  background: rgba(167, 139, 250, 0.14);
+}
+
+/* Inline yellow highlight for the reference choice in section headings. */
+.blog-article h3 .heading-highlight {
+  padding: 0.06em 0.32em;
+  border-radius: 0.35em;
+  background: #fffbe8;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+body.darkmode .blog-article h3 .heading-highlight {
+  background: rgba(255, 224, 130, 0.08);
+}
+
+/* Compact theorem statement on a neutral grey background. */
+.blog-article .theorem-box {
+  margin: 1.2em 0;
+  padding: 0.8em 1em;
+  border-radius: 10px;
+  background: #f4f5f7;
+}
+
+.blog-article .theorem-box > p {
+  margin: 0;
+}
+
+body.darkmode .blog-article .theorem-box {
+  background: #2d2d33;
+}
+
+/* Compact link card for the previous post. */
+.blog-article a.post-link-card {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin: 1.5em 0 1.7em;
+  padding: 12px;
+  border: 1px solid #e4e7ea;
+  border-radius: 12px;
+  background-color: #fbfcfd;
+  background-image: none;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.blog-article a.post-link-card:hover,
+.blog-article a.post-link-card:focus-visible {
+  border-color: #0FA0CE;
+  background-color: #f8fcfd;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.blog-article a.post-link-card:focus-visible {
+  outline: 2px solid #0FA0CE;
+  outline-offset: 3px;
+}
+
+.blog-article .post-link-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid #e3e6ea;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.blog-article .post-link-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.blog-article .post-link-kicker {
+  display: block;
+  margin: 0 0 3px;
+  color: #0b7ea3;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+.blog-article .post-link-title {
+  display: block;
+  margin: 0;
+  color: #222;
+  font-family: "Iowan Old Style", "Iowan Old Style BT", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif SC", serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+
+.blog-article .post-link-subtitle {
+  display: block;
+  margin-top: 2px;
+  color: #5a5a5a;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.blog-article .post-link-summary {
+  display: block;
+  margin-top: 7px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.blog-article .post-link-meta {
+  display: block;
+  margin-top: 7px;
+  color: #999;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.blog-article a.post-link-card:hover .post-link-title {
+  color: #0b7ea3;
+}
+
+body.darkmode .blog-article a.post-link-card {
+  border-color: #3a3a40;
+  background-color: #29292e;
+}
+
+body.darkmode .blog-article a.post-link-card:hover,
+body.darkmode .blog-article a.post-link-card:focus-visible {
+  border-color: #39b8dd;
+  background-color: #2c2c31;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+body.darkmode .blog-article .post-link-kicker {
+  color: #6fd0ee;
+}
+
+body.darkmode .blog-article .post-link-title {
+  color: #eee;
+}
+
+body.darkmode .blog-article a.post-link-card:hover .post-link-title {
+  color: #6fd0ee;
+}
+
+body.darkmode .blog-article .post-link-subtitle,
+body.darkmode .blog-article .post-link-summary {
+  color: #a3a3a3;
+}
+
+body.darkmode .blog-article .post-link-meta {
+  color: #888;
+}
+
+body.darkmode .blog-article .post-link-thumb {
+  border-color: #3a3a40;
+  background: #fff;
+}
+
 .blog-article a {
   overflow-wrap: anywhere;
+}
+
+.plain-links .blog-article a:not(.post-link-card) {
+  background-image: none;
+  text-decoration: none;
+  color: inherit;
+}
+
+.plain-links .blog-article a:not(.post-link-card):hover {
+  color: #087b9e;
+}
+
+body.darkmode.plain-links .blog-article a:not(.post-link-card):hover {
+  color: #6fd0ee;
+}
+
+.blog-article a[href^="#eq-"] {
+  white-space: nowrap;
+}
+
+.blog-article .katex-block[id^="eq-"] {
+  scroll-margin-top: 15vh;
 }
 
 /* Collapsible TOC at the top of the article, in the spirit of lilianweng.github.io. */
@@ -793,6 +1034,10 @@ body.darkmode .post-toc a {
 body.darkmode .post-toc a:hover,
 body.darkmode .post-toc a:focus {
   color: #6fd0ee;
+}
+
+.plain-links .post-toc a {
+  text-decoration: none;
 }
 
 .blog-article h2[id],

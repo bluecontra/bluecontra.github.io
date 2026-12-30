@@ -186,8 +186,51 @@ md.use(anchor, {
 
 md.use(katexPlugin, {
   throwOnError: false,
-  errorColor: '#cc0000'
+  errorColor: '#cc0000',
+  enableMathBlockInHtml: true
 });
+
+// Collect display labels first so prose can refer to later equations, too.
+md.core.ruler.push('equation_links', function (state) {
+  if (!state.env.equationLinks) return;
+  const numbers = new Set();
+  for (const block of state.tokens) {
+    if (block.type !== 'math_block') continue;
+    const label = /\\qquad\s*\((\d+[a-z]?)\)\s*$/.exec(block.content);
+    if (!label) continue;
+    const number = label[1];
+    if (numbers.has(number)) throw new Error('Duplicate equation (' + number + ')');
+    numbers.add(number);
+    block.meta = { ...block.meta, equationNumber: number };
+  }
+
+  // Only process plain text. Explicit links (e.g. to another paper) take precedence.
+  for (const block of state.tokens) {
+    if (block.type !== 'inline') continue;
+    let inLink = false;
+    for (const token of block.children) {
+      if (token.type === 'link_open') inLink = true;
+      if (token.type === 'link_close') inLink = false;
+      if (inLink || token.type !== 'text' || !token.content.includes('(')) continue;
+      const text = md.utils.escapeHtml(token.content);
+      const linked = text.replace(/\((\d+[a-z]?)\)/g, function (match, number) {
+        return numbers.has(number) ? '<a href="#eq-' + number + '">' + match + '</a>' : match;
+      });
+      if (linked !== text) {
+        token.type = 'html_inline';
+        token.content = linked;
+      }
+    }
+  }
+});
+
+// Put the anchor on the individual display, even when two share a highlight box.
+const renderMathBlock = md.renderer.rules.math_block;
+md.renderer.rules.math_block = function (tokens, idx, options, env, self) {
+  const html = renderMathBlock(tokens, idx, options, env, self);
+  const number = tokens[idx].meta?.equationNumber;
+  return number ? html.replace(/^<p /, '<p id="eq-' + number + '" tabindex="-1" ') : html;
+};
 
 // Inline collapsible annotation: {{note: ...}} renders as a circled "?"
 // superscript that expands to the given text. The body goes through
@@ -567,7 +610,7 @@ files.forEach(function (file) {
   const groupKeyRaw = data.translationKey || data.slug || baseName.replace(/\.(zh|en)$/i, '');
   const key = postSlug({ slug: groupKeyRaw }, file);
 
-  const html = md.render(parsed.content, { lang: lang });
+  const html = md.render(parsed.content, { lang: lang, equationLinks: data.equationLinks === true });
   const headings = [];
   const headingRe = /<h([23])\b([^>]*)>([\s\S]*?)<\/h\1>/gi;
   let m;
@@ -595,11 +638,13 @@ files.forEach(function (file) {
     tags: tagList(data.tags),
     trashType: data.trashType ? String(data.trashType).toLowerCase() : '',
     draft: isDraft,
+    plainLinks: data.plainLinks === true,
     minutes: readingMinutes(parsed.content),
     epigraphLines: Array.isArray(data.epigraphLines)
       ? data.epigraphLines.map(String)
       : (data.epigraph ? [String(data.epigraph)] : []),
     epigraphSource: data.epigraphSource ? String(data.epigraphSource) : '',
+    epigraphHtml: data.epigraphHtml === true || data.epigraphHtml === 'true',
     html: html,
     headings: headings
   });
@@ -787,7 +832,7 @@ ${navCard('blog-post-next', 'Older', older, olderGroup)}
 
     const epigraph = p.epigraphLines.length ? `      <blockquote class="blog-epigraph">
 ${p.epigraphLines.map(function (line) {
-  return `        <p class="blog-epigraph-line">${escapeHtml(line)}</p>`;
+  return `        <p class="blog-epigraph-line">${p.epigraphHtml ? line : escapeHtml(line)}</p>`;
 }).join('\n')}
 ${p.epigraphSource ? `        <cite>—— ${escapeHtml(p.epigraphSource)}</cite>\n` : ''}      </blockquote>
 
@@ -799,7 +844,7 @@ ${p.epigraphSource ? `        <cite>—— ${escapeHtml(p.epigraphSource)}</cite
       url: pageUrl(group, lang),
       type: 'article',
       katex: true,
-      bodyClass: 'blog-post-page',
+      bodyClass: 'blog-post-page' + (p.plainLinks ? ' plain-links' : ''),
       langAttr: lang === 'zh' ? 'zh-CN' : lang,
       blogHref: lang === 'en' ? '/blog/en/' : '/blog/',
       alternates: group.order.map(function (l) {

@@ -137,7 +137,7 @@
 <blockquote>
 <p>PMD specifies a target policy in closed form. How to fit that target and how to update the reference are separate design choices. BPO, NPO, and CREMA occupy three points in this two-dimensional design space.</p>
 </blockquote>
-<p>Both questions take PMD as given. A more fundamental question remains.</p>
+<p>Both questions take PMD as their starting point. Beyond the details of algorithm design, a more fundamental question remains.</p>
 <p style="text-align: center; text-wrap: balance"><strong>Why consult the mirror? What makes PMD useful for studying sampler–trainer mismatch in LLM RL?</strong></p>
 <p><a href="#1-from-classical-pmd-to-three-policy-pmd">§1</a> traces the closed-form PMD solution back to classical Mirror Descent Modified Policy Iteration (MD-MPI). <a href="#2-reading-the-mirror-from-a-closed-form-solution-to-a-tractable-objective">§2</a> compares how the three methods fit the target policy, and <a href="#3-choosing-the-mirror-which-policy-should-be-the-reference">§3</a> examines how they choose the reference. Given those choices, <a href="#4-catoptromancy-in-practice-putting-the-two-choices-together">§4</a> derives the training losses and gradient estimators. Finally, <a href="#5-one-more-question-why-pmd">§5</a> returns to the logit perturbations in the previous post to explain why PMD is useful here.</p>
 <h2 id="key-takeaways" tabindex="-1">Key Takeaways</h2>

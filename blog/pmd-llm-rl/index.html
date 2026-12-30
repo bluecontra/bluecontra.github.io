@@ -137,7 +137,7 @@
 <blockquote>
 <p>PMD 给出闭式 target；BPO、NPO、CREMA 对两个问题的回答，分别落在“如何拟合闭式解”和“reference 怎么动”上。三种方法对应这个二维设计空间里的三个点。</p>
 </blockquote>
-<p>当然，以上两个问题都以 PMD 为出发点。跳出这三篇工作的具体算法设计，还有一个更基本的问题值得讨论。</p>
+<p>以上两个问题都以 PMD 为出发点。跳出具体算法设计，还有一个更基本的问题值得讨论。</p>
 <p style="text-align: center; text-wrap: balance"><strong>何以镜占：为什么要用 PMD 来研究训推不一致下的 LLM RL 问题？</strong></p>
 <p>本文从经典的 MD-MPI 出发，在 <a href="#1-%E4%BB%8E%E7%BB%8F%E5%85%B8-pmd-%E5%88%B0%E4%B8%89%E7%AD%96%E7%95%A5-pmd">§1</a> 回顾 PMD 闭式解的前世今生。随后，<a href="#2-%E9%97%AE%E9%A2%98%E4%B8%80%E8%A7%82%E9%95%9C%E4%B9%8B%E6%B3%95%E5%A6%82%E4%BD%95%E6%8A%8A%E9%97%AD%E5%BC%8F%E8%A7%A3%E5%8F%98%E6%88%90%E5%8F%AF%E4%BC%98%E5%8C%96%E7%9B%AE%E6%A0%87">§2</a> 和 <a href="#3-%E9%97%AE%E9%A2%98%E4%BA%8C%E6%8B%A9%E9%95%9C%E4%B9%8B%E6%9C%AFreference-%E6%80%8E%E4%B9%88%E9%80%89">§3</a> 分别讨论 BPO、NPO 和 CREMA 如何拟合这个闭式解、如何选择 reference。结合这两个选择，<a href="#4-%E4%B8%A4%E4%B8%AA%E9%80%89%E6%8B%A9%E4%B9%8B%E4%B8%8B%E7%9A%84-catoptromancy">§4</a> 进一步推导三种方法在实际训练中用到的 loss 和 gradient。最后，<a href="#5-one-more-question%E4%BD%95%E4%BB%A5%E9%95%9C%E5%8D%A0why-pmd">§5</a> 回到上一篇 blog 的 logits 视角，尝试回答「何以镜占」这个问题。</p>
 <h2 id="主要结论" tabindex="-1">主要结论</h2>
